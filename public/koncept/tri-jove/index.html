@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tri jove, kuće na rijeci</title>
+<meta name="claude:search" content="Primjer sajta za izdavanje vikendica: tri kuće na rijeci, plan imanja iz zraka, kalendar slobodnih termina, obračun cijene i upit na Viber, WhatsApp ili mejl. Na srpskom, engleskom i njemačkom. Cabin rental booking site demo.">
+<meta name="description" content="Tri kuće na rijeci. Pogledajte slobodne termine i pošaljite upit direktno domaćinu.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c8232c'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fontovi/np-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="preskoci" href="#termini" data-t="provjeri"></a>
+<header id="vrh">
+  <a class="ime" href="#vrh"><i class="blaza"></i><span data-naziv></span></a>
+  <nav><a href="#kuce" data-t="kuce"></a><a href="#plan" data-t="plan"></a><a href="#termini" data-t="termini"></a><a href="#kontakt" data-t="kontakt"></a></nav>
+  <div id="jezici" role="group" aria-label="Jezik / Language / Sprache"></div>
+</header>
+
+<main>
+<section class="hero">
+  <picture><source id="hero-tel" media="(max-width:720px) and (orientation:portrait)"><img id="hero-slika" alt="" fetchpriority="high"></picture>
+  <div class="hero-tekst"><h1 id="naslov"></h1></div>
+  <div class="hero-termin"><p data-t="prviVikend"></p><strong id="vikend"></strong><button class="glavno" id="vikend-dugme" data-t="izaberi"></button></div>
+</section>
+<p class="primjer" id="primjer" hidden></p>
+
+<section id="kuce" class="kuce">
+  <p class="uvod" id="uvod"></p>
+  <div class="paneli" id="paneli"></div>
+  <div class="opis" id="opis" aria-live="polite"></div>
+</section>
+
+<section id="plan" class="plan">
+  <h2 data-t="odVodeDoSume"></h2>
+  <div class="plan-klizac"><div class="plan-slika" id="plan-slika"></div></div>
+</section>
+
+<section id="termini" class="termini">
+  <h2 data-t="kadDolazite"></h2>
+  <div class="tabovi" id="tabovi" role="group"></div>
+  <div class="raspored">
+    <div>
+      <div class="mjeseci-glava"><button id="nazad" aria-label="prethodni mjesec"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="naprijed" aria-label="sljedeći mjesec"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
+      <div class="mjeseci" id="mjeseci"></div>
+      <p class="legenda"><span><i class="uzorak slob"></i><span data-t="slobodno"></span></span><span><i class="uzorak zauz"></i><span data-t="zauzeto"></span></span><span><i class="uzorak pola"></i><span data-t="smjena"></span></span></p>
+      <p class="stanje" id="stanje" role="status"></p>
+    </div>
+    <div class="upit" id="upit"></div>
+  </div>
+</section>
+
+<section class="znati">
+  <img id="siroka" alt="" loading="lazy">
+  <div class="znati-tekst"><h2 data-t="dobroZnati"></h2><dl id="znati"></dl></div>
+</section>
+</main>
+
+<footer id="kontakt">
+  <div><h2 data-t="javiteSe"></h2><a class="broj" id="broj"></a><p id="ostalo"></p></div>
+  <p class="sitno" id="sitno"></p>
+</footer>
+<div class="traka" id="traka"><span id="traka-tekst"></span><a class="glavno" href="#termini" data-t="provjeri"></a></div>
+
+<script src="podaci.js"></script>
+<script src="kalendar.js"></script>
+<script src="sajt.js"></script>
+</body>
+</html>

@@ -1,121 +1,45 @@
 # Racan Web Studio
 
-Prodajni sajt studija. Jedna stranica, bez baze podataka.
-
-**Next.js 16 · Tailwind CSS 4 · TypeScript**
-
----
+Sajt racan.cc. Next.js, dva jezika: `/` (naš jezik) i `/en` (engleski).
 
 ## Pokretanje
 
-```bash
+```
 npm install
 npm run dev
 ```
 
-Otvara se na http://localhost:3000
+Otvorite http://localhost:3000
 
----
+## Šta se gdje mijenja
 
-## Gdje se šta mijenja
+| Šta | Gdje |
+| --- | --- |
+| Cijene, telefon, email, Facebook, ključ za formu, Meta piksel | `src/site.config.ts` |
+| Radovi | `src/sadrzaj/radovi.ts` |
+| Svi tekstovi na našem jeziku | `src/sadrzaj/nas.ts` |
+| Svi tekstovi na engleskom | `src/sadrzaj/en.ts` |
+| Adresa sajta i preusmjerenje sa www | `src/domeni.mjs` |
+| Boje, slova, raspored | `src/app/stil.css` |
+| Ulazak kroz slovo i prelazi između radova | `src/pokret/hodnik.ts` |
+| Film kroz kuću na početku | `src/pokret/film.ts`, kadrovi u `public/film` |
+| Ulica sa kućama | `src/pokret/ulica.ts`, slike u `public/ulica` |
+| Maketa koja raste u cijenama | `src/pokret/maketa.ts`, kadrovi u `public/cijene` |
+| Film "kako radim" | `src/pokret/kako.ts`, kadrovi u `public/kako` |
+| Izvor svih 3D slika (Blender, Python) | `alati/3d` |
 
-| Šta                                   | Fajl                          |
-| ------------------------------------- | ----------------------------- |
-| Telefon, email, ključ forme, piksel    | `src/site.config.ts`          |
-| **Domen i preusmjerenja**             | `src/domeni.mjs`              |
-| Radovi u portfoliju                   | `src/data/projects.ts`        |
-| Paketi i cijene                       | `src/data/paketi.ts`          |
-| Česta pitanja                         | `src/data/faq.ts`             |
-| Tekstovi sekcija                      | `src/components/Sections.tsx` |
-| Kontakt sekcija i forma               | `src/components/Kontakt.tsx`  |
-| Boje, tipografija, animacije          | `src/app/globals.css`         |
-| SEO i strukturirani podaci            | `src/app/layout.tsx`          |
-| Logotip                               | `public/logo/`                |
-| Screenshotovi radova                  | `public/radovi/`              |
+Cijena se upisuje samo na jednom mjestu, u `site.config.ts`. Odatle ide u paket, u česta pitanja, u opis za Google i u računanje na stranici.
 
-Paketi i pitanja se iz `src/data/` povlače i u sekcije i u strukturirane
-podatke za Google — mijenjaš na jednom mjestu.
+## Novi rad
 
----
+1. U `public/radovi` stavite tri slike: `ime-d.webp` (cijela stranica na računaru, 1200 px široka), `ime-m.webp` (cijela stranica na telefonu, 420 px) i `ime-k.webp` (početak stranice na telefonu, 480 x 1300 px, stoji u izlogu kuće).
+2. U `src/sadrzaj/radovi.ts` kopirajte jedan rad iz liste `jos` i promijenite podatke.
+3. Dodajte mu `zgrada: "restoran"` (ili `salon`, `smjestaj`, `servis`, `prodavnica`). To su gotove kuće sa praznom tablom, a ime rada se na tablu ispiše samo. Kuća sa svojim svijetlećim natpisom, kao kod Rokovnika, pravi se u `alati/3d/kuce.py`.
 
-## Prije objave
+Status `klijent` stavite samo kad je sajt stvarno naručen. Za ostalo postoje `koncept` i `moje`.
 
-- [ ] **Web3Forms ključ** u `src/site.config.ts` (web3forms.com → upiši mail → Create Access Key)
-- [ ] **Domen** upisan u `src/domeni.mjs` → `KANONSKI` (odatle se povlači i canonical i preusmjerenje)
-- [ ] U Vercel → Settings → Domains: `racan.cc` postavljen kao **Production domain**, `www.racan.cc` kao **Redirect** na njega
-- [ ] Telefon, Viber i WhatsApp provjereni klikom **na telefonu**
-- [ ] Poslata probna poruka kroz formu i stigla na mail
-- [ ] **Meta Pixel ID** u `site.config.ts` (tek kad puštaš reklame) — dok je prazan, na sajtu nema Meta koda ni trake za pristanak
+## Objava
 
----
+Projekat ide na Vercel kao i do sada: pošaljete izmjene na GitHub i Vercel ih objavi. Podešavanja ne treba mijenjati.
 
-## Dodavanje novog rada
-
-1. Screenshotove (`.webp`, desktop ~1200 px širine, mobilni ~420 px) ubaci u `public/radovi/`
-2. Dopiši objekat u listu u `src/data/projects.ts`
-
-```ts
-{
-  slug: "naziv-projekta",
-  naziv: "Naziv",
-  djelatnost: "Djelatnost klijenta",
-  tip: "Prezentacioni sajt",
-  status: "live",              // "live" = stvarno naručen i objavljen
-  oznaka: "Klijentski sajt",   // tekst na oznaci
-  opis: "Dvije rečenice jezikom klijenta.",
-  sadrzi: ["Stavka", "Stavka"],
-  link: "https://…",           // izostavi ako sajt nije javan
-  domen: "primjer.com",
-  mobile: "/radovi/naziv-mobile.webp",
-  desktop: "/radovi/naziv-desktop.webp",
-  bg: "#ffffff",
-}
-```
-
-**`status: "live"` samo za sajt koji je stvarno naručen.** Za sve ostalo
-`"koncept"` — ispod se automatski ispiše napomena da rad nije naručen.
-
----
-
-## Analitika
-
-**Vercel Analytics** je ugrađen i radi sam čim se sajt objavi na Vercelu —
-broj posjeta vidiš u Vercel dashboardu, kartica *Analytics*. Ne postavlja
-kolačiće.
-
-**Meta piksel** se pali samo ako je `metaPixelId` popunjen, i to tek nakon
-što posjetilac klikne „U redu" na traci za pristanak. Odbijanje se pamti i
-piksel se tada nikad ne učita. Uspješno poslata forma javlja Meti događaj
-`Lead`, po kojem oglas uči koga da traži.
-
----
-
-## Objava na Vercel
-
-1. Pushuj repo na GitHub
-2. vercel.com → **Add New Project** → izaberi repo → **Deploy**
-3. **Settings → Domains** → `racan.cc` kao *Production domain*, `www.racan.cc` postavljen da preusmjerava na njega
-
-Ništa se ne podešava ručno — Vercel sam prepozna Next.js.
-
-### Kanonski domen
-
-Sajt ima **jednu** pravu adresu: `racan.cc`. `www.racan.cc` šalje **308** na
-nju. To radi na dva nivoa: Vercel na svom ulazu, a `next.config.mjs` kao
-sigurnosna mreža — oba čitaju `src/domeni.mjs`, pa se canonical i
-preusmjerenje ne mogu razići.
-
-Ako ikad promijeniš domen, mijenjaš **samo `src/domeni.mjs`**.
-
----
-
-## Dizajn — kratko
-
-Sajt je namjerno miran i skoro jednobojan: boju daju radovi u portfoliju,
-ne sam sajt.
-
-- Bez zaobljenih uglova (`* { border-radius: 0 }`) i bez sjenki — samo linije od 1 px
-- Mono font za brojeve, cijene i oznake
-- Fontovi se hostuju sa sajta, nema poziva prema Google-u
-- Animacije: podrazumijevano stanje je **uvijek vidljivo**, animacija samo dodaje
-  pokret ako je podržana i ako korisnik nije tražio smanjen pokret
+Prije objave na racan.cc napravite granu (`git checkout -b novi-sajt`), pošaljite je i pogledajte adresu za pregled koju Vercel napravi. Kad je sve dobro, spojite granu u glavnu.
