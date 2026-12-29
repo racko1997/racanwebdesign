@@ -38,8 +38,8 @@ def drvo_hrast(x,y,z,r,m,mt,sj=3):
 def zgrada(ime,on):
     """Vraća (prozor z0,z1), (natpis z0,z1) za HTML sloj."""
     W=3.0; wx=1.22; y0=0
-    B={'rokovnik':'#b0194e','jove':'#1c4a3b','useljivo':'#1a6340','hrast':'#3d4a2c','jelkici':'#2a7360','fizio':'#6b3f2e','restoran':'#2a7d62','salon':'#efc4c9','smjestaj':'#e2d3b6','servis':'#f2b300','prodavnica':'#3f60f2'}[ime]
-    T={'rokovnik':'#74103a','jove':'#0f2a22','useljivo':'#0f3d27','hrast':'#232b18','jelkici':'#16463a','fizio':'#3d221a','restoran':'#17483a','salon':'#7a2140','smjestaj':'#8a5f3c','servis':'#22252a','prodavnica':'#1f33a0'}[ime]
+    B={'rokovnik':'#b0194e','jove':'#1c4a3b','useljivo':'#1a6340','hrast':'#3d4a2c','jelkici':'#2a7360','fizio':'#6b3f2e','kazamat':'#6d5a45','stanica':'#d3df45','restoran':'#2a7d62','salon':'#efc4c9','smjestaj':'#e2d3b6','servis':'#f2b300','prodavnica':'#3f60f2'}[ime]
+    T={'rokovnik':'#74103a','jove':'#0f2a22','useljivo':'#0f3d27','hrast':'#232b18','jelkici':'#16463a','fizio':'#3d221a','kazamat':'#33281d','stanica':'#17352f','restoran':'#17483a','salon':'#7a2140','smjestaj':'#8a5f3c','servis':'#22252a','prodavnica':'#1f33a0'}[ime]
     fb,tb=mat('fas',B,.66),mat('tam',T,.7); tr=mat('trupac','#5a3a24',.8)
     proba=ime in('restoran','salon','smjestaj','servis','prodavnica'); zt=3.35 if proba else 2.95; zr=(.1,zt)
     dub=2.5; dep=(0,.34); tijelo=(.42,dub)
@@ -88,6 +88,43 @@ def zgrada(ime,on):
         for r_,d in((1.5,.1),(1.16,.05)): profil('lu',luk(0,3.5,r_)+luk(0,3.5,r_-d)[::-1],(-.07,.02),ak,.008)
         sig=(3.36,.36,'#ffe9d2'); profil('pol',luk(0,3.78,.72),(-.03,-.02),svijetli('p','#ffc98a',1.1 if on else .03),0)
         cijev('g',(0,-.05,4.05),(0,-.04,4.05),.0,ak); 
+    elif ime=='kazamat':
+        # kula: kameni blokovi, zupci na vrhu, dva prozorčića i dvije baklje
+        H=4.62; tijela([(-W/2,0),(W/2,0),(W/2,H),(-W/2,H)]); random.seed(11)
+        ks=[mat('kam%d'%i,c,.9) for i,c in enumerate(('#7a6650','#66543f','#5b4a38','#84705a'))]
+        def red(x0,x1,z,h):
+            x=x0
+            while x<x1-.02:
+                w=min(random.uniform(.26,.52),x1-x); w=x1-x if x1-x-w<.16 else w
+                kutija('kam',(x+.012,x+w-.012),(-.03-random.uniform(0,.035),.02),(z+.012,z+h-.012),random.choice(ks),.022); x+=w
+        for k in range(11):
+            z=.1+k*.26
+            for a in(-1,1): red(*sorted((a*(wx+.02),a*W/2)),z,.26)
+        for k in range(6): red(-W/2,W/2,2.98+k*.26,.26)
+        kutija('ven',(-W/2-.14,W/2+.14),(-.2,2.6),(4.54,4.76),ks[1],.03)
+        for k in range(5):
+            x=-1.64+k*.71; kutija('zub',(x,x+.44),(-.2,.3),(4.76,5.26),ks[k%4],.035)
+        for x in(-.62,.62):
+            profil('pro',[(x-.15,3.98),(x+.15,3.98)]+luk(x,4.18,.15),(-.1,-.085),svijetli('p',SVJ,1.12 if on else .03),0)
+        kutija('tab',(-1.12,1.12),(-.12,-.02),(3.14,3.72),mat('tabla','#1d140d',.6),.02); sig=(3.43,.44,'#ffc45e')
+        for x in(-1.36,1.36):
+            cijev('bak',(x,-.12,3.5),(x,-.24,3.78),.035,mat('gv','#15110d',.5)); kugla('pl',(x,-.26,3.9),.085,svijetli('pl','#ffae45',15 if on else .04),(1,1,1.7))
+            if on: povrsina('bl',(x,-.42,3.95),(x,.2,3.8),.25,'#ffa94d',12)
+    elif ime=='stanica':
+        # stanica: nadstrešnica preko cijele širine, sat na sredini
+        H=4.5; tijela([(-W/2,0),(W/2,0),(W/2,H),(.72,H),(.72,5.36),(-.72,5.36),(-.72,H),(-W/2,H)]); tz=mat('tz',T,.55)
+        for a,b in((-W/2-.1,-.72),(.72,W/2+.1)): kutija('ven',(a,b),(-.12,2.6),(H-.02,H+.12),tz,.02)
+        kutija('ven2',(-.82,.82),(-.12,2.6),(5.34,5.47),tz,.02)
+        kutija('nad',(-W/2-.22,W/2+.22),(-.62,.0),(3.04,3.17),tz,.02); kutija('nadt',(-W/2-.22,W/2+.22),(-.635,-.6),(3.0,3.2),mat('cr','#c4472f',.5),.01)
+        for x in(-1.5,1.5): cijev('zat',(x,-.56,3.17),(x,-.02,3.62),.018,tz)
+        kutija('tab',(-1.3,1.3),(-.09,.0),(3.36,3.98),tz,.015); sig=(3.67,.5,'#f0ffa0')
+        cijev('okv',(0,.02,4.72),(0,-.09,4.72),.44,tz,.44,48); cijev('sat',(0,-.085,4.72),(0,-.1,4.72),.375,svijetli('sat','#fff6dc',1.15 if on else .05),.375,48)
+        cr=mat('kaz','#10201c',.6)
+        for k in range(12):
+            a=math.pi*k/6; cijev('cr',(.29*math.sin(a),-.112,4.72+.29*math.cos(a)),(.335*math.sin(a),-.112,4.72+.335*math.cos(a)),.013,cr)
+        for a,l,d in((-60,.19,.022),(60,.28,.016)): a=math.radians(a); cijev('ka',(0,-.118,4.72),(l*math.sin(a),-.118,4.72+l*math.cos(a)),d,cr)
+        for x in(-1.36,.88):
+            kutija('ok',(x,x+.48),(-.035,.02),(4.06,4.4),tz,.008); kutija('st',(x+.03,x+.45),(-.05,-.04),(4.09,4.37),svijetli('p',SVJ,1.05 if on else .03),0)
     # djelatnosti
     zs=(3.95,4.5)
     if proba:
@@ -119,7 +156,7 @@ def zgrada(ime,on):
         for x in(-.28,.28): cijev('no',(x*.6,.5,H),(x*.6,.5,H+.2),.025,tb)
         natpis('znak',NT+'z-prodavnica.png',0,H+.42,.56,.45,'#ffe07a',6 if on else .05)
     kutija('prag',(-wx-.14,wx+.14),(-.36,0),(0,.1),tb,.016)
-    if sig: natpis('ime',NT+ime+'.png',0,sig[0],sig[1],-.05,sig[2],6.5 if on else .05)
+    if sig: natpis('ime',NT+ime+'.png',0,sig[0],sig[1],{'kazamat':-.135,'stanica':-.105}.get(ime,-.05),sig[2],6.5 if on else .05)
     im={'restoran':None}.get(ime,ime)
     ek=slika('ekran',R+ime+'-k.webp',4.2) if not proba else svijetli('ekran',{'restoran':'#dfeee2','salon':'#f6dfe0','smjestaj':'#ffe2b8','servis':'#ffdc7a','prodavnica':'#ffe89a'}[ime],3.6)
     o=ploca('ekran',(-wx,.12,zr[0]),2*wx,zr[1]-zr[0],ek if on else mat('gas','#20282f',.25))

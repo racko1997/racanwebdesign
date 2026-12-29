@@ -4,7 +4,7 @@ from PIL import Image
 import cv2,numpy as np,json,os,sys,re
 O='/home/claude/tri/out/'; D='/home/claude/app/public/ulica/'; os.makedirs(D,exist_ok=True)
 sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
-SVE='rokovnik jove useljivo hrast jelkici fizio restoran salon smjestaj servis prodavnica'.split()
+SVE='rokovnik jove useljivo hrast kazamat stanica restoran salon smjestaj servis prodavnica'.split()
 def alfa(x,y,tlo=.877,sr=.5,p=2.4):
     r=(np.abs((x-.5)/.5)**p+np.abs((y-sr)/.5)**p)**(1/p); a=1-sm(.42,1,r)
     q=np.sqrt(((x-.5)/.5)**2+(np.where(y<tlo,(tlo-y)/.42,(y-tlo)/(.995-tlo)))**2); return np.maximum(a,1-sm(.3,1,q))

@@ -154,28 +154,6 @@ export function hodnik(sekcija: HTMLElement, put: string, zaglavlje: (ton: strin
     } else if (s.ime === "magicni-magnet") {
       if (uzak) telefon(s.tel, W / 2, 34, Math.min(W * 0.66, z * 0.72), (p - 0.5) * -0.1, p, 0.7);
       else telefon(s.tel, W / 2, H * 0.06, H * 0.43, (p - 0.5) * -0.12, p);
-    } else if (s.ime === "stanica") {
-      if (uzak) { // tri stupca iste stranice, svaki klizi u svoju stranu
-        const im = s.list, cw = W * 0.47, r = W * 0.026, h = z * 1.42;
-        if (im) {
-          const sw = im.width / 3, sh = Math.min(im.height, (h / cw) * sw);
-          c.save(); c.translate(W * 0.56, z * 0.5); c.rotate(-0.12);
-          ([[-1.5, 2, 1 - p], [-0.5, 0, p], [0.5, 1, 1 - p], [1.5, 2, p]] as const).forEach(([m, k, q]) => {
-            c.drawImage(im, k * sw, mix(0.02, 0.98, q) * (im.height - sh), sw, sh, m * (cw + r) - cw / 2, -h / 2, cw, h);
-          });
-          c.restore();
-        }
-      } else {
-        list(s.list, W * 0.39, -H * 0.1, W * 0.37, H * 1.5, -0.157, 0, p, 0.05, 0.85);
-        list(s.tel, W * 0.79, -H * 0.1, W * 0.19, H * 1.5, -0.157, 0, 1 - p, 0.05, 0.85);
-      }
-    } else if (s.ime === "kazamat") {
-      if (uzak) list(s.list, -W * 0.03, 0, W * 1.62, Math.max(z, 10), 0, 0, p, 0, 0.62);
-      else {
-        list(s.list, W * 0.3, 0, W * 0.7, H, 0, 0, p, 0, 0.7);
-        const g = c.createLinearGradient(W * 0.3, 0, W * 0.56, 0); g.addColorStop(0, s.b); g.addColorStop(1, s.b + "00"); c.fillStyle = g; c.fillRect(W * 0.3 - 1, 0, W * 0.27, H);
-        telefon(s.tel, W * 0.83, H * 0.12, H * 0.37, 0.05, p);
-      }
     } else if (s.ime === "valmera") {
       // telefon prelista tri ekrana: šetnja, zgrada, tlocrt. Na svakom malo zastane.
       const im = s.list, e = 0.484 * (glatko(lim((p - 0.44) / 0.12)) + glatko(lim((p - 0.7) / 0.12)));

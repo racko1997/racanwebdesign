@@ -69,8 +69,8 @@ i{font-style:normal;opacity:.72}
 .k .soba{position:absolute;inset:0;min-height:0;background:none;pointer-events:none}
 .k .mirna-slika{display:none!important}
 /* ista visina koju izračuna skripta, da se stranica ne pomjeri kad se upali */
-.k .hodnik{height:1351lvh}
-@media(max-width:759px),(max-aspect-ratio:9/10){.k .hodnik{height:1249lvh}}
+.k .hodnik{height:1061lvh}
+@media(max-width:759px),(max-aspect-ratio:9/10){.k .hodnik{height:989lvh}}
 @media(max-width:999px){
   html:not(.k) .soba:not(.s-ulaz){min-height:0;display:flex;flex-direction:column}
   html:not(.k) .mirna-slika{position:relative;width:100%;height:auto;aspect-ratio:1/.86}

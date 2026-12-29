@@ -115,39 +115,6 @@ export const sobe: Rad[] = [
     slika: "magnet", telefon: true,
     boja: "#d91a42", tekst: "#ffffff", znak: "#7a0a26",
   },
-  {
-    slug: "stanica",
-    naziv: { nas: "Stanica", en: "Stanica" },
-    vrsta: { nas: "Restoran i apartmani", en: "Restaurant and rooms" },
-    status: "koncept",
-    opis: {
-      nas: "Restoran i prenoćište na istom sajtu. Gladan gost i umoran gost idu svako svojim putem, svako do svoje rezervacije.",
-      en: "A restaurant and rooms on one site. The hungry guest and the tired guest each take their own path to a booking.",
-    },
-    sadrzi: {
-      nas: ["Restoran i sobe odvojeno", "Ponuda kuhinje", "Galerija soba", "Poziv u jedan dodir", "Lokacija i radno vrijeme"],
-      en: ["Restaurant and rooms kept apart", "What the kitchen serves", "Room gallery", "One-tap call", "Location and hours"],
-    },
-    slika: "stanica", telefon: true,
-    boja: "#dbe64c", tekst: "#14302b", znak: "#14302b",
-  },
-  {
-    slug: "kazamat",
-    naziv: { nas: "Kazamat", en: "Kazamat" },
-    vrsta: { nas: "Restoran u tvrđavi", en: "Restaurant in a fortress" },
-    status: "koncept",
-    opis: {
-      nas: "Prijedlog novog sajta za restoran u Kastelu. Atmosferu nose fotografije, a jelovnik i rezervacija su stalno na dohvat ruke.",
-      en: "A proposed new site for a restaurant inside the Kastel fortress. Photography carries the mood; menu and booking stay within reach.",
-    },
-    sadrzi: {
-      nas: ["Jelovnik i vinska karta", "Rezervacija stola", "Galerija prostora i jela", "Priča o mjestu"],
-      en: ["Menu and wine list", "Table booking", "Gallery of rooms and dishes", "Story of the place"],
-    },
-    link: "https://restoran-kazamat.vercel.app/",
-    slika: "kazamat", telefon: true,
-    boja: "#1b1410", tekst: "#f6ead7", znak: "#d9a441",
-  },
 ];
 
 export const jos: Rad[] = [
@@ -168,6 +135,23 @@ export const jos: Rad[] = [
     slika: "rokovnik", boja: "#b0194e", tekst: "#ffffff", znak: "#ffffff",
   },
   {
+    slug: "kazamat",
+    naziv: { nas: "Kazamat", en: "Kazamat" },
+    vrsta: { nas: "Restoran u tvrđavi", en: "Restaurant in a fortress" },
+    status: "koncept",
+    opis: {
+      nas: "Prijedlog novog sajta za restoran u Kastelu. Atmosferu nose fotografije, a jelovnik i rezervacija su stalno na dohvat ruke.",
+      en: "A proposed new site for a restaurant inside the Kastel fortress. Photography carries the mood; menu and booking stay within reach.",
+    },
+    sadrzi: {
+      nas: ["Jelovnik i vinska karta", "Rezervacija stola", "Galerija prostora i jela", "Priča o mjestu"],
+      en: ["Menu and wine list", "Table booking", "Gallery of rooms and dishes", "Story of the place"],
+    },
+    link: "https://restoran-kazamat.vercel.app/",
+    slika: "kazamat", telefon: true,
+    boja: "#1b1410", tekst: "#f6ead7", znak: "#d9a441",
+  },
+  {
     slug: "tri-jove",
     naziv: { nas: "Tri jove", en: "Tri jove" },
     vrsta: { nas: "Izdavanje tri kuće", en: "Three rental houses" },
@@ -182,6 +166,37 @@ export const jos: Rad[] = [
     },
     ugradi: "/koncept/tri-jove/index.html",
     slika: "jove", slikaEn: "jove-en", telefon: true, boja: "#0f2a22", tekst: "#ffffff", znak: "#c8202c",
+  },
+  {
+    slug: "stanica",
+    naziv: { nas: "Stanica", en: "Stanica" },
+    vrsta: { nas: "Restoran i apartmani", en: "Restaurant and rooms" },
+    status: "koncept",
+    opis: {
+      nas: "Restoran i prenoćište na istom sajtu. Gladan gost i umoran gost idu svako svojim putem, svako do svoje rezervacije.",
+      en: "A restaurant and rooms on one site. The hungry guest and the tired guest each take their own path to a booking.",
+    },
+    sadrzi: {
+      nas: ["Restoran i sobe odvojeno", "Ponuda kuhinje", "Galerija soba", "Poziv u jedan dodir", "Lokacija i radno vrijeme"],
+      en: ["Restaurant and rooms kept apart", "What the kitchen serves", "Room gallery", "One-tap call", "Location and hours"],
+    },
+    slika: "stanica", telefon: true,
+    boja: "#dbe64c", tekst: "#14302b", znak: "#14302b",
+  },
+  {
+    slug: "useljivo",
+    naziv: { nas: "Useljivo", en: "Useljivo" },
+    vrsta: { nas: "Portal za nekretnine", en: "Property portal" },
+    status: "moje",
+    opis: {
+      nas: "Pretraga nekretnina svojim riječima. Napišete šta tražite, a sistem prati ponudu i javi kad se nešto poklopi. U razvoju.",
+      en: "Property search in your own words. You write what you need, the system watches the listings and tells you when something fits. In development.",
+    },
+    sadrzi: {
+      nas: ["Pretraga opisom i filterima", "Podudaranje sa objašnjenjem", "Cijena po kvadratu", "Nalozi za agencije"],
+      en: ["Search by description or filters", "Matches with reasons", "Price per square metre", "Agency accounts"],
+    },
+    slika: "useljivo", telefon: true, boja: "#134a2e", tekst: "#ffffff", znak: "#ffffff",
   },
   {
     slug: "zlatibor",
@@ -201,21 +216,6 @@ export const jos: Rad[] = [
     boja: "#dcc791", tekst: "#1d1707", znak: "#1d1707",
   },
   {
-    slug: "useljivo",
-    naziv: { nas: "Useljivo", en: "Useljivo" },
-    vrsta: { nas: "Portal za nekretnine", en: "Property portal" },
-    status: "moje",
-    opis: {
-      nas: "Pretraga nekretnina svojim riječima. Napišete šta tražite, a sistem prati ponudu i javi kad se nešto poklopi. U razvoju.",
-      en: "Property search in your own words. You write what you need, the system watches the listings and tells you when something fits. In development.",
-    },
-    sadrzi: {
-      nas: ["Pretraga opisom i filterima", "Podudaranje sa objašnjenjem", "Cijena po kvadratu", "Nalozi za agencije"],
-      en: ["Search by description or filters", "Matches with reasons", "Price per square metre", "Agency accounts"],
-    },
-    slika: "useljivo", telefon: true, boja: "#134a2e", tekst: "#ffffff", znak: "#ffffff",
-  },
-  {
     slug: "stari-hrast",
     naziv: { nas: "Stari Hrast", en: "Stari Hrast" },
     vrsta: { nas: "Restoran, bašta i sobe", en: "Restaurant, garden and rooms" },
@@ -230,37 +230,6 @@ export const jos: Rad[] = [
     },
     link: "https://stari-hrast.vercel.app/",
     slika: "hrast", boja: "#1c2616", tekst: "#f3ecda", znak: "#c6962d",
-  },
-  {
-    slug: "domacinstvo-jelkici",
-    naziv: { nas: "Domaćinstvo Jelkići", en: "Jelkići homestead" },
-    vrsta: { nas: "Seoski turizam", en: "Rural stay" },
-    status: "koncept",
-    opis: {
-      nas: "Prijedlog redizajna za kuću sa bazenom i pogledom. Glavna poruka je na prvom ekranu: cijelo imanje je vaše.",
-      en: "A redesign proposal for a house with a pool and a view. The main point is on the first screen: the whole place is yours.",
-    },
-    sadrzi: {
-      nas: ["Upit sa datumima i brojem gostiju", "Galerija kuće i dvorišta", "Poziv i Viber u jedan dodir"],
-      en: ["Enquiry with dates and guest count", "Gallery of house and yard", "One-tap call and Viber"],
-    },
-    link: "https://jelkici-domacinstvo.vercel.app/",
-    slika: "jelkici", telefon: true, boja: "#1f5647", tekst: "#ffffff", znak: "#ffffff",
-  },
-  {
-    slug: "m-fizio",
-    naziv: { nas: "M Fizio", en: "M Fizio" },
-    vrsta: { nas: "Masaža i fizioterapija", en: "Massage and physiotherapy" },
-    status: "koncept",
-    opis: {
-      nas: "Posjetilac pokaže gdje ga boli, a sajt mu predloži tretman. Zakazuje se porukom.",
-      en: "Visitors point to where it hurts and the site suggests a treatment. Booking goes by message.",
-    },
-    sadrzi: {
-      nas: ["Izbor tretmana po dijelu tijela", "Usluge sa trajanjem", "Kako izgleda prvi termin"],
-      en: ["Treatment by body part", "Services with duration", "What a first visit looks like"],
-    },
-    slika: "fizio", telefon: true, boja: "#33201a", tekst: "#f7eee4", znak: "#b8794c",
   },
 ];
 export const sviRadovi = [...sobe, ...jos];
