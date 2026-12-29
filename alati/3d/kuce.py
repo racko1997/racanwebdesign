@@ -38,8 +38,8 @@ def drvo_hrast(x,y,z,r,m,mt,sj=3):
 def zgrada(ime,on):
     """Vraća (prozor z0,z1), (natpis z0,z1) za HTML sloj."""
     W=3.0; wx=1.22; y0=0
-    B={'suvo':'#e3e8ea','rokovnik':'#b0194e','jove':'#1c4a3b','useljivo':'#1a6340','hrast':'#3d4a2c','jelkici':'#2a7360','fizio':'#6b3f2e','kazamat':'#6d5a45','stanica':'#d3df45','restoran':'#2a7d62','salon':'#efc4c9','smjestaj':'#e2d3b6','servis':'#f2b300','prodavnica':'#3f60f2'}[ime]
-    T={'suvo':'#1a4fae','rokovnik':'#74103a','jove':'#0f2a22','useljivo':'#0f3d27','hrast':'#232b18','jelkici':'#16463a','fizio':'#3d221a','kazamat':'#33281d','stanica':'#17352f','restoran':'#17483a','salon':'#7a2140','smjestaj':'#8a5f3c','servis':'#22252a','prodavnica':'#1f33a0'}[ime]
+    B={'suvo':'#51636f','rokovnik':'#b0194e','jove':'#1c4a3b','useljivo':'#1a6340','hrast':'#3d4a2c','jelkici':'#2a7360','fizio':'#6b3f2e','kazamat':'#6d5a45','stanica':'#d3df45','restoran':'#2a7d62','salon':'#efc4c9','smjestaj':'#e2d3b6','servis':'#f2b300','prodavnica':'#3f60f2'}[ime]
+    T={'suvo':'#22303a','rokovnik':'#74103a','jove':'#0f2a22','useljivo':'#0f3d27','hrast':'#232b18','jelkici':'#16463a','fizio':'#3d221a','kazamat':'#33281d','stanica':'#17352f','restoran':'#17483a','salon':'#7a2140','smjestaj':'#8a5f3c','servis':'#22252a','prodavnica':'#1f33a0'}[ime]
     fb,tb=mat('fas',B,.66),mat('tam',T,.7); tr=mat('trupac','#5a3a24',.8)
     proba=ime in('restoran','salon','smjestaj','servis','prodavnica'); zt=3.35 if proba else 2.95; zr=(.1,zt)
     dub=2.5; dep=(0,.34); tijelo=(.42,dub)
@@ -75,7 +75,7 @@ def zgrada(ime,on):
             t=k/14; x=-1.62+t*3.24; z=3.42+(1-abs(2*t-1))*1.08-.1-.05*math.sin(math.pi*((t*7)%1)); kugla('s',(x,-.24,z),.042,svijetli('b',zl,16 if on else .04))
         if on: povrsina('gir',(0,-.5,4.2),(0,.1,3.2),2.6,zl,18,.1)
     elif ime=='suvo':
-        # majstor za krovove: kosi krov od crijepa okrenut ulici, a na jednom uglu plava cerada
+        # majstor za krovove: kosi krov od crijepa okrenut ulici, a na njemu upaljen krovni prozor
         random.seed(6); y0_,z0_,y1_,z1_=-.42,3.86,1.25,5.42; tijela([(-W/2,0),(W/2,0),(W/2,3.9),(-W/2,3.9)]); uL=math.hypot(y1_-y0_,z1_-z0_); dy,dz=(y1_-y0_)/uL,(z1_-z0_)/uL
         T_=lambda x,u,n:(x,y0_+dy*u-dz*n,z0_+dz*u+dy*n)
         cs=[mat('cr%d'%i,c,.6) for i,c in enumerate(('#b5472c','#a03a22','#c4573a','#ad4128'))]
@@ -86,16 +86,12 @@ def zgrada(ime,on):
                 x=-1.66+k*.2075; u=r*uL/8; cijev('c',T_(x,u-.03,.055),T_(x,u+uL/8+.02,.02),.108,cs[random.randrange(4)],.098,18)
         cijev('slj',(-1.76,y1_,z1_+.04),(1.76,y1_,z1_+.04),.13,cs[0],.13,28)
         cijev('ol',(-1.8,y0_-.06,z0_-.05),(1.8,y0_-.06,z0_-.05),.085,mat('ol','#9aa7af',.35,metal=.7),.085,24)
-        ce=mat('cer','#1f66e0',.42,spec=.5); N=12; v=[]; f=[]
-        for i in range(N+1):
-            for j in range(N+1):
-                x=.42+i/N*1.36; u=.18+j/N*1.45+.1*math.sin(i*.9); v.append(T_(x,u,.235+.022*math.sin(i*1.7+j*.6)+.018*math.sin(j*1.9)))
-        for i in range(N):
-            for j in range(N): a=i*(N+1)+j; f.append((a,a+N+1,a+N+2,a+1))
-        o=obj('cerada',v,f,ce,0,True); m=o.modifiers.new('s','SOLIDIFY'); m.thickness=.02
-        for a,b in((.3,.75),(.3,1.35)): c_=T_(1.0,b,.24); cijev('uze',T_(-.35,b+.05,.17),T_(.5,b,.25),.014,mat('uz','#f2f2ee',.8))
+        def kosa(ime_,x0,x1,u0,u1,n0,n1,m): obj(ime_,[T_(x,u,n) for n in(n0,n1) for x,u in((x0,u0),(x1,u0),(x1,u1),(x0,u1))],[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],m,.012)
+        ra=mat('ram','#1c2830',.4); kosa('stk',.5,1.3,.5,1.62,.16,.2,svijetli('p','#ffb566',1.25) if on else mat('mr','#26323a',.3))
+        for q in((.42,.52,.42,1.7),(1.28,1.38,.42,1.7),(.42,1.38,.42,.53),(.42,1.38,1.58,1.7)): kosa('rm',*q,.1,.27,ra)
+        kosa('ops',.34,1.46,.3,.44,.12,.18,mat('ol2','#7b8a94',.35,metal=.7))
         kutija('dim',(-1.05,-.6),(.75,1.2),(4.7,6.0),mat('dm','#a34a30',.85),.015); kutija('dimk',(-1.11,-.54),(.69,1.26),(6.0,6.09),mat('dk','#b8bfc2',.8),.01)
-        kutija('tab',(-1.02,1.02),(-.09,.0),(3.08,3.66),tb,.015); sig=(3.37,.62,'#f2f8ff')
+        kutija('tab',(-1.1,1.1),(-.09,.0),(3.08,3.66),tb,.015); sig=(3.37,.52,'#f2f8ff')
     elif ime=='jelkici':
         tijela([(-W/2,0),(W/2,0),(W/2,3.8),(-W/2,3.8)]); kr=mat('crijep','#b5563a',.75)
         for k in range(7):

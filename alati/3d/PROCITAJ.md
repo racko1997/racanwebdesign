@@ -6,7 +6,7 @@ Sve kuće, maketa, film "kako radim", vrata u kontaktu i slike u malim sajtovima
 | --- | --- |
 | `svijet.py`, `maketa.py` | Alati: materijali, svjetla, kamera, dijelovi kuće, ljudi |
 | `kuce.py` | Kuće u ulici i pet kuća za "Probajte svoj" |
-| `suvo.py` | Kuća u presjeku za koncept Suvo, po kiši i po suncu, i mjesta mrlja (`mjesta.js`) |
+| `suvo/` | Krov za koncept Suvo: `krov.py` su dijelovi, `hero.py` početak, `slojevi.py`, `kvarovi.py`, `dvakrova.py` (prije i poslije), `pokrovi.py`, a `slike.py` pravi WebP. Nebo je `wasteland_clouds_puresky` sa Poly Havena (CC0), radni folder `/home/claude/krov` |
 | `cijene.py` | Maketa koja raste i dodaci uz nju |
 | `kako.py` | Film kroz četiri koraka |
 | `kontakt.py`, `hero.py`, `mini.py` | Vrata na dnu, čovjek na početku, slike u malim sajtovima |

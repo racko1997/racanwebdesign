@@ -1,15 +1,15 @@
 (() => {
   "use strict";
-  const S = window.SUVO, M = window.MJESTA, $ = id => document.getElementById(id), T = () => S[st.jez];
-  const st = { jez: "sr", mrlja: null, d: 11, s: 9, n: 35, pokrov: "crijep" };
-  const mirno = matchMedia("(prefers-reduced-motion:reduce)"), siroko = matchMedia("(min-width:900px) and (min-aspect-ratio:27/20)");
+  const S = window.SUVO, $ = id => document.getElementById(id), svi = (s, k = document) => [...k.querySelectorAll(s)];
+  const st = { jez: "sr", kvar: "dimnjak", d: 11, s: 9, n: 35, pokrov: "crijep" }, T = () => S[st.jez];
+  const mirno = matchMedia("(prefers-reduced-motion:reduce)"), uspravno = matchMedia("(max-aspect-ratio:1/1)"), usko = matchMedia("(max-width:900px)");
   const el = (n, a = {}, ...dj) => {
     const e = document.createElement(n);
     for (const [k, v] of Object.entries(a)) k.startsWith("on") ? e.addEventListener(k.slice(2), v) : v != null && e.setAttribute(k, v);
     e.append(...dj.flat().filter(x => x != null)); return e;
   };
-  const NS = "http://www.w3.org/2000/svg", sv = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const novac = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, st.jez === "en" ? "," : ".");
+  const steg = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), glatko = x => { x = steg(x); return x * x * (3 - 2 * x); };
   try {
     const j = (location.hash.match(/^#jezik=(\w\w)/) || [])[1] || localStorage.getItem("suvo-jezik") || (navigator.language || "").slice(0, 2);
     if (j === "en") st.jez = "en";
@@ -18,124 +18,139 @@
   /* --- slanje: Viber prima tekst preko međuspremnika, slike dodaje čovjek --- */
   let gasi;
   async function viber(poruka) {
-    const br = encodeURIComponent(S.kontakt.telefon), j = $("javi");
+    const j = $("javi");
     try { await navigator.clipboard.writeText(poruka); j.textContent = T().kopirano; } catch (e) { j.textContent = T().nije; }
     clearTimeout(gasi); gasi = setTimeout(() => { j.textContent = ""; }, 7000);
-    location.href = `viber://chat?number=${br}&draft=${encodeURIComponent(poruka)}`;
-  }
-  const wa = p => `https://wa.me/${S.kontakt.telefon.slice(1)}?text=${encodeURIComponent(p)}`;
-  const dugmad = (natpis, poruka) => [el("button", { class: "glavno", type: "button", onclick: () => viber(poruka()) }, natpis), el("a", { href: wa(poruka()), target: "_blank", rel: "noopener", onclick: e => { e.currentTarget.href = wa(poruka()); } }, T().whatsapp)];
-
-  /* --- mrlje i put vode --- */
-  const mjesta = () => M[siroko.matches ? "siroko" : "telefon"];
-  function izaberi(k, fokus) {
-    st.mrlja = k; crtajVodu(); crtajIzbor();
-    if (fokus) (k ? $("izbor").querySelector("h2") : $("izbor").querySelector("li button")).focus({ preventScroll: true });
-    if (k && !siroko.matches) {
-      const r = $("izbor").getBoundingClientRect(), fali = Math.min(r.top + Math.min(r.height, innerHeight * .5) - innerHeight, r.top - innerHeight * .4, $("scena").querySelector(".oznaka").getBoundingClientRect().top - 14);
-      if (fali > 0) scrollBy({ top: fali, behavior: mirno.matches ? "auto" : "smooth" });
-    }
-  }
-  function crtajTacke() {
-    const m = mjesta();
-    $("tacke").replaceChildren(...S.redMrlja.map(k => el("button", { class: "tacka", type: "button", "data-k": k, "aria-label": T().mrlje[k].ime, "aria-pressed": String(st.mrlja === k), style: `left:${m.mjesta[k].t[0]}%;top:${m.mjesta[k].t[1]}%`, onclick: () => izaberi(k) }, el("i"))));
-  }
-  /* glatka linija kroz tačke */
-  const linija = p => p.slice(1).reduce((d, b, i) => {
-    const a = p[i], z = p[i - 1] || a, c = p[i + 2] || b, q = .16;
-    return d + `C${a[0] + (b[0] - z[0]) * q} ${a[1] + (b[1] - z[1]) * q} ${b[0] - (c[0] - a[0]) * q} ${b[1] - (c[1] - a[1]) * q} ${b[0]} ${b[1]}`;
-  }, `M${p[0][0]} ${p[0][1]}`);
-  function crtajVodu() {
-    const v = $("voda"), sc = $("scena"); v.replaceChildren(); sc.querySelectorAll(".oznaka").forEach(o => o.remove());
-    document.querySelectorAll(".tacka").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === st.mrlja)));
-    $("vrh").classList.toggle("ima", !!st.mrlja); if (!st.mrlja) return;
-    const W = sc.clientWidth, H = sc.clientHeight, p = mjesta().mjesta[st.mrlja].p, d = linija(p.map(([x, y]) => [x * W / 100, y * H / 100]));
-    v.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    v.append(sv("path", { d, class: "sjena", pathLength: 1 }), sv("path", { d, class: "tok", pathLength: 1 }));
-    sc.append(el("span", { class: "oznaka", style: `left:${p[0][0]}%;top:${p[0][1]}%` }, T().ulaz));
-  }
-  function crtajIzbor() {
-    const t = T(), k = st.mrlja, z = $("izbor");
-    if (!k) { z.replaceChildren(el("p", { class: "dodirni" }, t.dodirni), el("ul", {}, S.redMrlja.map(m => el("li", {}, el("button", { type: "button", onclick: () => izaberi(m, true) }, t.mrlje[m].ime))))); return; }
-    const m = t.mrlje[k], poruka = () => `${m.poruka} ${t.mjesto}`;
-    z.replaceChildren(el("div", { class: "nalaz" }, el("p", { class: "gdje" }, m.ime), el("h2", { tabindex: "-1", style: "outline:0" }, m.naslov), el("p", {}, m.opis),
-      el("dl", {}, el("dt", {}, t.dotad), el("dd", {}, m.dotad), el("dt", {}, t.posao), el("dd", {}, m.posao)),
-      el("div", { class: "slanje" }, el("button", { class: "glavno", type: "button", onclick: () => viber(poruka()) }, t.viber), el("button", { type: "button", onclick: () => izaberi(null, true) }, t.druge))));
+    location.href = `viber://chat?number=${encodeURIComponent(S.kontakt.telefon)}&draft=${encodeURIComponent(poruka)}`;
   }
 
-  /* --- kiša: pada svuda osim u sobama, a u kantu kaplje --- */
-  const pl = $("kisa"), c = pl.getContext("2d"); let kapi = [], W = 0, H = 0, raf = 0, vidi = true, prije = 0;
+  /* --- kvarovi --- */
+  function crtajKvarove() {
+    const t = T();
+    $("ploce").replaceChildren(...S.redKvarova.map(k => {
+      const m = t.kvarovi[k];
+      return el("article", { class: "ploca", "data-k": k }, el("img", { src: `slike/kvar-${k}.webp`, alt: m.alt, loading: "lazy" }),
+        el("h3", {}, el("button", { type: "button", "aria-controls": "n-" + k, onclick: () => otvori(k, true) }, m.ime)),
+        el("div", { class: "nalaz", id: "n-" + k }, el("h4", { tabindex: "-1" }, m.naslov), el("p", {}, m.opis), el("p", {}, el("b", {}, t.dotad), m.dotad),
+          el("div", { class: "cijena" }, el("p", {}, m.posao, el("strong", {}, m.cijena)), el("button", { class: "glavno", type: "button", onclick: () => viber(`${m.poruka} ${t.mjesto}`) }, t.posalji))));
+    }));
+    otvori(st.kvar); mjeriPloce();
+  }
+  function otvori(k, dodir) {
+    st.kvar = k;
+    for (const p of svi(".ploca")) { const da = p.dataset.k === k; p.toggleAttribute("data-on", da); p.querySelector("h3 button").setAttribute("aria-expanded", String(da)); }
+    if (!dodir) return;
+    const p = document.querySelector(`.ploca[data-k=${k}]`); p.querySelector("h4").focus({ preventScroll: true });
+    if (usko.matches) { const y = p.getBoundingClientRect().top; if (y < 70 || y > innerHeight * .5) klizi(scrollY + y - 76); }
+  }
+  /* slika otvorene ploče ima stalnu širinu, pa se ne rasteže dok se ploča širi */
+  function mjeriPloce() { const W = $("ploce").clientWidth - 12; $("ploce").style.setProperty("--puna", Math.ceil(W * 4.6 / 7.6) + "px"); }
+
+  /* --- slojevi --- */
+  function crtajSlojeve() {
+    const t = T();
+    if (!$("sprat").children.length) $("sprat").append(...[...S.redSlojeva].reverse().map(s => el("img", { src: `slike/sloj-${s}.webp`, alt: "", "data-s": s, loading: "lazy" })));
+    $("imena").replaceChildren(...S.redSlojeva.map(s => el("li", { "data-s": s }, el("b", {}, t.slojevi[s][0]), el("span", {}, el("i", {}, t.slojevi[s][1])))));
+  }
+
+  /* --- kvadratura: dvije vode, streha pola metra --- */
+  const racunaj = () => { const o = .5, m = 2 * (st.d + 2 * o) * ((st.s / 2 + o) / Math.cos(st.n * Math.PI / 180)), [a, b] = S.pokrovi[st.pokrov], z = x => Math.round(x / 100) * 100; return { m: Math.round(m), a: z(m * a), b: z(m * b), oluk: Math.round(2 * (st.d + 2 * o)) }; };
+  function crtajMjere() {
+    const t = T(), klizac = (id, ime, min, max, jed) => {
+      const o = el("output", { for: "u-" + id }, st[id] + jed), boji = e => e.style.setProperty("--v", 100 * (st[id] - min) / (max - min) + "%");
+      const u = el("input", { type: "range", id: "u-" + id, min, max, step: 1, value: st[id], oninput: e => { st[id] = +e.target.value; o.textContent = st[id] + jed; boji(e.target); crtajIshod(); } });
+      boji(u); return el("div", {}, el("label", { for: "u-" + id }, ime, o), u);
+    };
+    $("mjere").replaceChildren(klizac("d", t.duzina, 5, 25, " m"), klizac("s", t.sirina, 4, 16, " m"), klizac("n", t.nagib, 15, 50, "°"),
+      el("fieldset", {}, el("legend", {}, t.pokrov), el("div", { class: "par" }, ["crijep", "lim"].map(k => { const i = el("input", { type: "radio", name: "pokrov", value: k, onchange: () => { st.pokrov = k; crtajIshod(); } }); i.checked = st.pokrov === k; return el("label", {}, i, el("span", {}, t[k])); }))));
+  }
+  function crtajIshod() {
+    const r = racunaj(), [c, n] = T().ishod(novac(r.a), novac(r.b), r.oluk);
+    $("m2").textContent = r.m + "\u202Fm²"; $("iznos").textContent = c; $("napomena").textContent = n; $("p-lim").style.opacity = st.pokrov === "lim" ? 1 : 0;
+  }
+
+  /* --- jezik --- */
+  function crtaj() {
+    const t = T(); document.documentElement.lang = st.jez === "en" ? "en" : "sr-Latn"; document.querySelector("meta[name=description]").content = t.opis;
+    svi("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; });
+    svi("[data-jezik]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.jezik === st.jez)));
+    $("nav").replaceChildren(...Object.entries(t.nav).map(([k, v]) => el("a", { href: "#" + k }, v)));
+    $("izjava").replaceChildren(...t.izjava.split(" ").flatMap(r => [el("span", {}, r), " "]));
+    $("cjenovnik").replaceChildren(...t.cjenovnik.map(([a, b]) => el("div", {}, el("dt", {}, a), el("dd", {}, b))));
+    $("koraci").replaceChildren(...t.koraci.map(([a, b]) => el("li", {}, el("b", {}, a), el("span", {}, b))));
+    $("wa").href = `https://wa.me/${S.kontakt.telefon.slice(1)}?text=${encodeURIComponent(t.porukaOpsta + " " + t.mjesto)}`; $("mejl").href = `mailto:${S.kontakt.email}?subject=${encodeURIComponent(t.porukaOpsta)}`;
+    $("granica").setAttribute("aria-label", t.klizac);
+    crtajKvarove(); crtajSlojeve(); crtajMjere(); crtajIshod(); zakazi();
+  }
+  svi("[data-jezik]").forEach(b => b.addEventListener("click", () => { st.jez = b.dataset.jezik; try { localStorage.setItem("suvo-jezik", st.jez); } catch (e) { } crtaj(); }));
+  svi("[data-viber]").forEach(b => b.addEventListener("click", () => viber(`${T().porukaOpsta} ${T().mjesto}`)));
+  $("viberMjere").addEventListener("click", () => viber(T().porukaMjere(st.d, st.s, st.n, T()[st.pokrov].toLowerCase(), racunaj().m)));
+
+  /* --- kiša: jaka na početku, prestane dok se nebo razvedri --- */
+  const pl = $("kisa"), c = pl.getContext("2d"); let kapi = [], W = 0, H = 0, raf = 0, prije = 0, jaka = 1, vidiVrh = true;
   function mjeriKisu() {
     const g = Math.min(devicePixelRatio || 1, 2); W = pl.clientWidth; H = pl.clientHeight; pl.width = W * g; pl.height = H * g; c.setTransform(g, 0, 0, g, 0, 0);
-    kapi = Array.from({ length: Math.min(420, Math.round(W * H / 2600)) }, () => ({ x: Math.random() * 1.15 * W, y: Math.random() * H, z: .35 + Math.random() * .65 }));
+    kapi = Array.from({ length: Math.min(520, Math.round(W * H / 1900)) }, () => ({ x: Math.random() * 1.2 * W, y: Math.random() * H, z: .3 + .7 * Math.random() ** 1.6 }));
   }
-  function kisa(t) {
-    raf = 0; const dt = Math.min(.05, (t - prije) / 1000 || .016); prije = t; c.clearRect(0, 0, W, H);
-    const m = mjesta(); c.save(); c.beginPath(); c.rect(0, 0, W, H); m.unutra.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x * W / 100, y * H / 100)); c.closePath(); c.clip("evenodd");
-    c.lineCap = "round";
+  function pada(t) {
+    raf = 0; const dt = Math.min(.05, (t - prije) / 1000 || .016); prije = t; c.clearRect(0, 0, W, H); c.lineCap = "round";
+    if (!vidiVrh || jaka < .02) return;
+    const n = kapi.length * jaka;
     for (const nivo of [.5, .75, 1]) {
-      c.beginPath(); c.strokeStyle = `rgba(196,224,240,${.1 + nivo * .24})`; c.lineWidth = .5 + nivo;
-      for (const k of kapi) if (k.z <= nivo && k.z > nivo - .26) {
-        k.y += H * (1.1 + k.z * 1.1) * dt; k.x -= H * .2 * k.z * dt; if (k.y > H) { k.y = -30; k.x = Math.random() * 1.15 * W; }
-        const l = 13 + 22 * k.z; c.moveTo(k.x, k.y); c.lineTo(k.x + l * .13, k.y - l);
+      c.beginPath(); c.strokeStyle = `rgba(214,230,240,${(.08 + nivo * .2) * Math.min(1, jaka * 1.6)})`; c.lineWidth = .4 + nivo * .9;
+      for (let i = 0; i < n; i++) {
+        const k = kapi[i]; if (k.z > nivo || k.z <= nivo - .25) continue;
+        k.y += H * (1.2 + k.z * 1.5) * dt; k.x -= H * .26 * k.z * dt; if (k.y > H + 40) { k.y = -40; k.x = Math.random() * 1.2 * W; }
+        const l = 16 + 46 * k.z; c.moveTo(k.x, k.y); c.lineTo(k.x + l * .15, k.y - l);
       }
       c.stroke();
     }
-    c.restore();
-    const [a, b] = m.kap.map(([x, y]) => [x * W / 100, y * H / 100]), f = (t / 1500) % 1, r = Math.max(2, W / 520);
-    if (f < .55) { const p = (f / .55) ** 2; c.fillStyle = "#d5f1ff"; c.beginPath(); c.ellipse(a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p, r, r * 1.7, 0, 0, 7); c.fill(); }
-    else { const p = (f - .55) / .45; c.strokeStyle = `rgba(213,241,255,${1 - p})`; c.lineWidth = 1.5; c.beginPath(); c.ellipse(b[0], b[1], r * (1 + p * 5), r * (.4 + p * 1.7), 0, 0, 7); c.stroke(); }
-    kreni();
+    if (!mirno.matches) raf = requestAnimationFrame(pada);   // bez pokreta ostaje jedan mirni kadar kiše
   }
-  function kreni() { if (!raf && vidi && !mirno.matches && !document.hidden) raf = requestAnimationFrame(kisa); }
-  new IntersectionObserver(u => { vidi = u[0].isIntersecting; if (vidi) kreni(); else { cancelAnimationFrame(raf); raf = 0; } }).observe($("scena"));
+  const kreni = () => { if (!raf && vidiVrh && jaka > .02 && !document.hidden) raf = requestAnimationFrame(pada); };
   document.addEventListener("visibilitychange", kreni);
-  const novaMjera = new ResizeObserver(() => { mjeriKisu(); crtajTacke(); crtajVodu(); kreni(); }); novaMjera.observe($("scena"));
 
-  /* --- kvadratura krova --- */
-  const racun = () => { const o = .5, kosina = (st.s / 2 + o) / Math.cos(st.n * Math.PI / 180), m = 2 * (st.d + 2 * o) * kosina, [a, b] = S.pokrovi[st.pokrov], z = x => Math.round(x / 100) * 100; return { m: Math.round(m), a: z(m * a), b: z(m * b), oluk: Math.round(2 * (st.d + 2 * o)) }; };
-  const porukaMjere = () => T().porukaMjere(st.d, st.s, st.n, T()[st.pokrov].toLowerCase(), racun().m);
-  function crtajMjere() {
-    const t = T(), klizac = (id, ime, min, max, jed) => { const o = el("output", { for: id }, st[id] + jed); return el("div", { class: "red" }, el("label", { for: id }, ime, o), el("input", { type: "range", id, min, max, step: 1, value: st[id], oninput: e => { st[id] = +e.target.value; o.textContent = st[id] + jed; crtajIshod(); } })); };
-    $("mjere").replaceChildren(klizac("d", t.duzina, 5, 25, " m"), klizac("s", t.sirina, 4, 16, " m"), klizac("n", t.nagib, 15, 50, "°"),
-      el("fieldset", { class: "red" }, el("legend", {}, t.pokrov), el("div", { class: "par" }, ["crijep", "lim"].map(k => { const i = el("input", { type: "radio", name: "pokrov", value: k, onchange: () => { st.pokrov = k; crtajIshod(); } }); i.checked = st.pokrov === k; return el("label", {}, i, el("span", {}, t[k])); }))));
+  /* --- sve što prati skrol --- */
+  const vrh = $("vrh"), izj = $("izjava"), slo = $("slojevi"), dva = $("dva"), tr = document.querySelector(".traka"), nebo = svi(".vrh .nebo"), krov = svi(".vrh .krov"), ime = document.querySelector(".vrh .ime");
+  let ceka = 0, zadnji = 0, rucno = false;
+  const zakazi = () => { if (!ceka) ceka = requestAnimationFrame(prati); };
+  function prati() {
+    ceka = 0; const y = scrollY, h = innerHeight, m = mirno.matches;
+    // traka
+    const r0 = vrh.getBoundingClientRect(), pun = r0.bottom < 70; tr.toggleAttribute("data-pun", pun);
+    if (Math.abs(y - zadnji) > 6) { tr.toggleAttribute("data-krije", y > zadnji && y > h * .4); zadnji = y; }
+    // vrh
+    vidiVrh = r0.bottom > 0; const p = m ? 0 : steg(-r0.top / Math.max(1, r0.height - h));
+    if (vidiVrh) {
+      const v = glatko((p - .12) / .7); jaka = 1 - glatko((p - .05) / .55); nebo[1].style.opacity = krov[1].style.opacity = v;
+      nebo.forEach(e => { e.style.transform = `scale(${1 + .05 * p})`; }); krov.forEach(e => { e.style.transform = `translateY(${-1.5 * p}%) scale(${1 + .07 * p})`; });
+      ime.style.transform = `translate(-50%,${-(uspravno.matches ? 5 : 17) * glatko(p / .9)}%)`; kreni();
+    }
+    // izjava, riječ po riječ
+    const ri = izj.getBoundingClientRect();
+    if (ri.top < h * 1.1 && ri.bottom > -h * .2) { const q = m ? 1 : steg((h * .82 - ri.top) / (ri.height + h * .28)), L = izj.children; for (let i = 0; i < L.length; i++) L[i].style.setProperty("--p", Math.round(100 * steg(q * (L.length + 6) - i, 0, 6) / 6)); }
+    // slojevi
+    const rs = slo.getBoundingClientRect();
+    if (rs.top < h && rs.bottom > 0) {
+      const uz = usko.matches, q = steg(-rs.top / Math.max(1, rs.height - h)), e = m ? 1 : glatko((q - .01) / .2), N = S.redSlojeva.length, w = $("sprat").clientWidth;
+      const kor = Math.min(w * .155, (h * (uz ? .6 : .86) - w * .55) / (N - 1)), i0 = m ? 0 : q < .17 ? -1 : Math.min(N - 1, Math.floor((q - .17) / .8 * N));
+      S.redSlojeva.forEach((s, i) => { const o = $("sprat").querySelector(`[data-s=${s}]`); o.style.transform = `translateY(${(i - (N - 1) / 2) * kor * e}px)`; o.style.translate = i === i0 ? w * (uz ? .03 : .07) + "px" : "0px"; $("imena").children[i].toggleAttribute("data-on", m && !uz || i === i0); });
+    }
+    // granica se sama pomjeri dok je čovjek ne uhvati
+    if (!rucno) { const rd = dva.getBoundingClientRect(); if (rd.top < h && rd.bottom > 0) { const x = m ? 50 : 88 - 50 * glatko((h * .8 - rd.top) / (h * .9)); $("granica").value = x; dva.style.setProperty("--x", x + "%"); } }
   }
-  function crtajIshod() {
-    const t = T(), r = racun(), [v, cij, nap] = t.ishod(novac(r.m), novac(r.a), novac(r.b), r.oluk);
-    $("ishod").replaceChildren(el("strong", {}, v), el("p", {}, cij), el("p", {}, nap));
-    // kosi pogled na kuću u stvarnom odnosu mjera
-    const o = .5, hz = 2.6, w = st.s / 2, tg = Math.tan(st.n * Math.PI / 180), vrh = hz + w * tg, str = hz - o * tg, L = st.d;
-    const iz = (x, y, z) => [x * .94 + y * .5, -z + x * .2 - y * .34], sve = [[-w - o, -o, str], [w + o, -o, str], [w + o, L + o, str], [-w - o, L + o, str], [0, L + o, vrh], [0, -o, vrh], [-w, 0, 0], [w, 0, 0], [w, L, 0]].map(p => iz(...p));
-    const xs = sve.map(p => p[0]), ys = sve.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), k = Math.min(600 / (x1 - x0), 370 / (y1 - y0), 30), dx = 320 - k * (x0 + x1) / 2, dy = 392 - k * y1;
-    const P = (...p) => { const q = iz(...p); return `${(q[0] * k + dx).toFixed(1)} ${(q[1] * k + dy).toFixed(1)}`; }, lik = (f, ...p) => sv("path", { d: `M${p.map(q => P(...q)).join("L")}Z`, fill: f }), crta = (a, b, b_, d) => sv("path", { d: `M${P(...a)}L${P(...b)}`, stroke: b_, "stroke-width": d, "stroke-linecap": "round" });
-    const c1 = st.pokrov === "crijep" ? ["#c4533a", "#8f321d", "#a63d25"] : ["#8a99a3", "#56656f", "#6d7c86"], z = $("crtez"), linije = [];
-    const n = st.pokrov === "crijep" ? Math.round(w * 2.4) : Math.round((L + 1) / .8);
-    for (let i = 1; i < n; i++) { const q = i / n; linije.push(st.pokrov === "crijep" ? crta([(w + o) * q, -o, vrh - (vrh - str) * q], [(w + o) * q, L + o, vrh - (vrh - str) * q], c1[2], 2) : crta([0, -o + (L + 1) * q, vrh], [w + o, -o + (L + 1) * q, str], c1[2], 2)); }
-    z.replaceChildren(lik("#dbe2e6", [w, 0, 0], [w, L, 0], [w, L, hz], [w, 0, hz]), lik("#fff", [-w, 0, 0], [w, 0, 0], [w, 0, hz], [0, 0, vrh - .02], [-w, 0, hz]), lik("#14222c", [-w * .35, 0, 0], [w * .05, 0, 0], [w * .05, 0, 2], [-w * .35, 0, 2]),
-      lik(c1[1], [-w - o, -o, str], [0, -o, vrh], [0, L + o, vrh], [-w - o, L + o, str]), lik("#fff", [-w, 0, 0], [w, 0, 0], [w, 0, hz], [0, 0, vrh - .25], [-w, 0, hz]), ...[-.55, .2].map(q => lik("#1a57c2", [w * q, 0, .9], [w * (q + .35), 0, .9], [w * (q + .35), 0, 2.1], [w * q, 0, 2.1])),
-      lik(c1[0], [0, -o, vrh], [w + o, -o, str], [w + o, L + o, str], [0, L + o, vrh]), ...linije, crta([-w - o, -o, str], [0, -o, vrh], "#14222c", 5), crta([0, -o, vrh], [w + o, -o, str], "#14222c", 5));
-    z.setAttribute("aria-label", t.crtez);
-  }
+  $("granica").addEventListener("input", e => { rucno = true; dva.style.setProperty("--x", e.target.value + "%"); });
+  addEventListener("scroll", zakazi, { passive: true });
+  mirno.addEventListener("change", zakazi);
+  new ResizeObserver(() => { mjeriKisu(); mjeriPloce(); zakazi(); kreni(); }).observe($("kisa"));
 
-  /* --- ostalo --- */
-  function stalno() {
-    const t = T(), k = S.kontakt; document.documentElement.lang = st.jez === "en" ? "en" : "sr-Latn";
-    document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; });
-    $("naslov").textContent = t.naslov; $("kuca").alt = t.alt; $("primjer").textContent = t.primjer;
-    $("jezici").replaceChildren(...S.jezici.map(j => el("button", { type: "button", lang: j, "aria-pressed": String(j === st.jez), onclick: () => { st.jez = j; try { localStorage.setItem("suvo-jezik", j); } catch (e) { } sve(); } }, j.toUpperCase())));
-    $("lista").replaceChildren(...t.slojevi.map(([a, b]) => el("li", {}, el("b", {}, a), b)));
-    $("koraci").replaceChildren(...t.koraci.map(([a, b]) => el("li", {}, el("h3", {}, a), el("p", {}, b))));
-    $("cjenovnik").replaceChildren(...t.cjenovnik.map(([a, b]) => el("div", {}, el("dt", {}, a), el("dd", {}, b))));
-    const b = $("broj"); b.textContent = k.ispis; b.href = "tel:" + k.telefon;
-    const opsta = () => `${t.porukaOpsta} ${t.mjesto}`;
-    $("kraj-slanje").replaceChildren(...dugmad(t.viberOpsti, opsta), el("a", { href: `mailto:${k.email}` }, k.email));
-    $("racun-slanje").replaceChildren(...dugmad(t.viberMjere, porukaMjere));
-    $("traka-tel").textContent = `${t.zovi} ${k.ispis}`; $("traka-tel").href = "tel:" + k.telefon; $("traka-viber").textContent = "Viber"; $("traka-viber").onclick = () => viber(opsta());
-    $("potpis").replaceChildren(t.primjer + " " + t.izradio + " ", el("a", { href: S.izrada.link, target: "_top" }, S.izrada.naziv));
-  }
-  function sve() { stalno(); crtajTacke(); crtajVodu(); crtajIzbor(); crtajMjere(); crtajIshod(); }
-  $("pinovi").replaceChildren(...M.pin.map(([x, y], i) => el("span", { class: "pin", style: `left:${x}%;top:${y}%` }, String(i + 1))));
-  const uz = { h: true, k: false }, tr = new IntersectionObserver(u => { u.forEach(x => { uz[x.target.id === "vrh" ? "h" : "k"] = x.isIntersecting; }); $("traka").classList.toggle("vidi", !uz.h && !uz.k); });
-  tr.observe($("vrh")); tr.observe($("kontakt"));
-  sve();
+  /* --- glatko skrolovanje mišem; prst ostaje kakav jeste --- */
+  let len = null;
+  if (window.Lenis && !mirno.matches && matchMedia("(pointer:fine)").matches) { len = new Lenis({ lerp: .11 }); const f = t => { len.raf(t); requestAnimationFrame(f); }; requestAnimationFrame(f); }
+  function klizi(y) { if (len) len.scrollTo(y); else scrollTo({ top: y, behavior: mirno.matches ? "auto" : "smooth" }); }
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return; const c_ = $(a.getAttribute("href").slice(1)); if (!c_) return;
+    e.preventDefault(); klizi(c_.getBoundingClientRect().top + scrollY); c_.setAttribute("tabindex", "-1"); c_.focus({ preventScroll: true });
+  });
+  crtaj();
 })();

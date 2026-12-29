@@ -140,15 +140,15 @@ export const jos: Rad[] = [
     vrsta: { nas: "Krovovi i limarija", en: "Roofs and flashing" },
     status: "koncept",
     opis: {
-      nas: "Izmišljena firma za krovove. Dodirnete mrlju u kući i vidite kuda voda vjerovatno ulazi, šta da uradite i koliko popravka okvirno košta.",
-      en: "A made-up roofing company. You tap a stain in the house and see where the water probably gets in, what to do and roughly what the repair costs.",
+      nas: "Izmišljena firma za krovove. Kiša prestane dok skrolujete, krov se rastavi na slojeve, a za svaku mrlju vidite kvar, savjet i okvirnu cijenu.",
+      en: "A made-up roofing company. The rain stops as you scroll, the roof comes apart layer by layer, and each stain shows its fault, a tip and a rough price.",
     },
     sadrzi: {
-      nas: ["Kuća u presjeku, po kiši", "Pet mrlja i pet uzroka", "Kvadratura krova po mjerama kuće", "Cjenovnik", "Upit na Viber sa gotovom porukom", "Dva jezika"],
-      en: ["A house cut open, in the rain", "Five stains, five causes", "Roof area from your measurements", "Price list", "Viber enquiry with the message written", "Two languages"],
+      nas: ["Krov u 3D, po kiši i po suncu", "Četiri najčešća kvara", "Poređenje prije i poslije", "Kvadratura krova po mjerama kuće", "Cjenovnik", "Upit na Viber sa gotovom porukom", "Dva jezika"],
+      en: ["A 3D roof in rain and in sun", "Four common faults", "Before and after comparison", "Roof area from your measurements", "Price list", "Viber enquiry with the message written", "Two languages"],
     },
     ugradi: "/koncept/suvo/index.html",
-    slika: "suvo", slikaEn: "suvo-en", telefon: true, boja: "#1a57c2", tekst: "#ffffff", znak: "#8fdcff",
+    slika: "suvo", slikaEn: "suvo-en", telefon: true, boja: "#2a3944", tekst: "#f8fafa", znak: "#ffb566",
   },
   {
     slug: "kazamat",
