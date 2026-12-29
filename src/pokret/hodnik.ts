@@ -106,7 +106,7 @@ export function hodnik(sekcija: HTMLElement, put: string, zaglavlje: (ton: strin
     s.trazeno = true;
     const uzmi = async (v: string) => createImageBitmap(await (await fetch(`${put}radovi/${s.el.dataset.slika}-${v}.webp`)).blob());
     if (s.ime !== "magicni-magnet") uzmi(uzak ? "s" : "dp").then((b) => { s.list = b; staro = ""; trazi(); }).catch(() => {});
-    uzmi(uzak ? "t" : "mp").then((b) => { s.tel = b; staro = ""; trazi(); }).catch(() => {});
+    if (s.ime !== "fuga") uzmi(uzak ? "t" : "mp").then((b) => { s.tel = b; staro = ""; trazi(); }).catch(() => {});
   }
 
   function pustiSobu(i: number) {
@@ -120,6 +120,12 @@ export function hodnik(sekcija: HTMLElement, put: string, zaglavlje: (ton: strin
     const sh = Math.min(im.height, (h / w) * im.width), sy = mix(od, dokle, p) * (im.height - sh);
     c.save(); c.translate(x, y); c.rotate(ugao); if (kosi) c.transform(1, 0, kosi, 1, 0, 0);
     c.drawImage(im, 0, sy, im.width, sh, 0, 0, w, h); c.restore();
+  }
+  /** Slika koja pokrije cijelo polje, uz blago primicanje. */
+  function pokrij(im: ImageBitmap | undefined, x: number, y: number, w: number, h: number, fx_: number, fy_: number, zum: number) {
+    if (!im) return;
+    const m = Math.max(w / im.width, h / im.height) * zum, sw = w / m, sh = h / m;
+    c.drawImage(im, (im.width - sw) * fx_, (im.height - sh) * fy_, sw, sh, x, y, w, h);
   }
   function telefon(im: ImageBitmap | undefined, sx: number, y: number, w: number, ugao: number, p: number, dokle = 0.8, sjen = !uzak) {
     if (!im) return;
@@ -170,9 +176,25 @@ export function hodnik(sekcija: HTMLElement, put: string, zaglavlje: (ton: strin
         const g = c.createLinearGradient(W * 0.3, 0, W * 0.56, 0); g.addColorStop(0, s.b); g.addColorStop(1, s.b + "00"); c.fillStyle = g; c.fillRect(W * 0.3 - 1, 0, W * 0.27, H);
         telefon(s.tel, W * 0.83, H * 0.12, H * 0.37, 0.05, p);
       }
-    } else if (s.ime === "zlatibor") {
-      if (uzak) { list(s.list, -W * 0.04, 0, W * 0.98, z * 1.2, 0, 0, p, 0, 0.8); telefon(s.tel, W * 0.68, z * 0.17, Math.min(W * 0.55, z * 0.62), -0.06, p); }
-      else { list(s.list, W * 0.44, 0, W * 0.41, H, 0, 0, p, 0, 0.7); telefon(s.tel, W * 0.86, H * 0.2, H * 0.33, -0.07, p); }
+    } else if (s.ime === "valmera") {
+      // telefon prelista tri ekrana: šetnja, zgrada, tlocrt. Na svakom malo zastane.
+      const im = s.list, e = 0.484 * (glatko(lim((p - 0.44) / 0.12)) + glatko(lim((p - 0.7) / 0.12)));
+      if (uzak) { pokrij(im, 0, 0, W, Math.max(z, 10), 0.5, 0.4, 1.08 - p * 0.08); telefon(s.tel, W * 0.73, z * 0.36, Math.min(W * 0.4, z * 0.44), 0.05, e, 1); }
+      else {
+        pokrij(im, 0, 0, W, H, 0.6, 0.5, 1.07 - p * 0.07);
+        const g = c.createLinearGradient(0, H * 0.25, 0, H); g.addColorStop(0, s.b + "00"); g.addColorStop(1, s.b + "f2"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+        telefon(s.tel, W * 0.84, H * 0.2, H * 0.34, 0.05, e, 1);
+      }
+    } else if (s.ime === "fuga") {
+      // četiri iste kuhinje u četiri boje: nova prelazi preko stare, a između njih je fuga
+      const im = s.list, x0 = uzak ? 0 : W * 0.26, w = W - x0, h = uzak ? Math.max(z, 10) : H;
+      if (im) {
+        const v = im.height / 4, m = Math.max(w / im.width, h / v), sw = w / m, sh = h / m, sx = (im.width - sw) * 0.5, sy = (v - sh) * 0.5, q = lim((p - 0.34) / 0.6) * 3, n = Math.min(2, Math.floor(q)), t = glatko(lim((q - n - 0.2) / 0.6));
+        const boja = (k: number, od: number, do_: number) => { if (do_ > od) c.drawImage(im, sx + sw * od, k * v + sy, sw * (do_ - od), sh, x0 + w * od, 0, w * (do_ - od), h); };
+        boja(n + 1, 0, t); boja(n, t, 1);
+        if (t > 0 && t < 1) { c.fillStyle = s.b; c.fillRect(x0 + w * t - 2, 0, 4, h); }
+      }
+      if (!uzak) { const g = c.createLinearGradient(x0, 0, W * 0.5, 0); g.addColorStop(0, s.b); g.addColorStop(1, s.b + "00"); c.fillStyle = g; c.fillRect(x0 - 1, 0, W * 0.25, H); }
     } else izlaz.crtaj(c, W, H);
     if (uzak && i > 1 && i < N - 1) podloga(s.b, z);
   }

@@ -42,9 +42,27 @@ export const sobe: Rad[] = [
       nas: ["Film kroz kuću koji vodite skrolom", "Kuća rastavljena po spratovima", "Četiri godišnja doba", "Kalendar slobodnih datuma", "Dva jezika"],
       en: ["A film through the house, driven by scroll", "The house taken apart floor by floor", "Four seasons", "Calendar of free dates", "Two languages"],
     },
+    link: "https://vidra-black.vercel.app/",
     slika: "vidra",
     galerija: ["vidra-hero", "vidra-dnevni", "vidra-proljece", "vidra-ljeto", "vidra-jesen", "vidra-zima", "vidra-noc"],
     boja: "#0d4038", tekst: "#ffffff", znak: "#e9f1ee",
+  },
+  {
+    slug: "valmera",
+    naziv: { nas: "Valmera", en: "Valmera" },
+    vrsta: { nas: "Prodaja stanova", en: "Apartments for sale" },
+    status: "koncept",
+    opis: {
+      nas: "Izmišljena zgrada na moru. Kupac izabere stan na fasadi, otvori tlocrt i prošeta kroz njega u 3D, prije nego što je zgrada gotova.",
+      en: "A made-up building by the sea. Buyers pick a flat on the facade, open the floor plan and walk through it in 3D before the building is finished.",
+    },
+    sadrzi: {
+      nas: ["3D šetnja kroz četiri stana", "Zgrada koju okrećete prstom", "Izbor stana na fasadi", "Tlocrti sa kvadraturom", "Slobodno, rezervisano, prodato"],
+      en: ["3D walk through four flats", "A building you turn with your finger", "Pick a flat on the facade", "Floor plans with areas", "Available, reserved, sold"],
+    },
+    link: "https://valmera-ten.vercel.app/",
+    slika: "valmera", telefon: true,
+    boja: "#0c1c22", tekst: "#f6efe4", znak: "#e8b476",
   },
   {
     slug: "nutricionista-marija-dereh",
@@ -62,6 +80,23 @@ export const sobe: Rad[] = [
     link: "https://nutricionistamarijadereh.com/",
     slika: "nutricionista", telefon: true,
     boja: "#0a5c43", tekst: "#e6fbf0", znak: "#7fe3b6",
+  },
+  {
+    slug: "fuga",
+    naziv: { nas: "Fuga", en: "Fuga" },
+    vrsta: { nas: "Kuhinje po mjeri", en: "Made-to-measure kitchens" },
+    status: "koncept",
+    opis: {
+      nas: "Izmišljena radionica kuhinja. Na skrol se kuhinja sastavi pred vama, a onda izaberete boju, unesete dužinu zida i vidite okvirnu cijenu.",
+      en: "A made-up kitchen workshop. Scroll and the kitchen builds itself, then you pick a colour, set your wall length and see a rough price.",
+    },
+    sadrzi: {
+      nas: ["Film sastavljanja kuhinje na skrol", "Šest boja, dan i veče", "Crtanje kuhinje po dužini zida", "Okvirna cijena odmah", "Upit sa mjerama"],
+      en: ["Kitchen assembly film, driven by scroll", "Six colours, day and evening", "Kitchen drawn to your wall length", "Rough price on the spot", "Enquiry with your measurements"],
+    },
+    link: "https://fuga-eight.vercel.app/",
+    slika: "fuga", telefon: true,
+    boja: "#4a0f19", tekst: "#f7e4dc", znak: "#f7e4dc",
   },
   {
     slug: "magicni-magnet",
@@ -113,23 +148,6 @@ export const sobe: Rad[] = [
     slika: "kazamat", telefon: true,
     boja: "#1b1410", tekst: "#f6ead7", znak: "#d9a441",
   },
-  {
-    slug: "zlatibor",
-    naziv: { nas: "Zlatibor", en: "Zlatibor" },
-    vrsta: { nas: "Restoran sa jelovnikom", en: "Restaurant with full menu" },
-    status: "koncept",
-    opis: {
-      nas: "Cijeli jelovnik sa cijenama, čitljiv na telefonu. Bez PDF-a koji se mora zumirati.",
-      en: "The whole menu with prices, readable on a phone. No PDF to pinch and zoom.",
-    },
-    sadrzi: {
-      nas: ["Kompletan jelovnik sa cijenama", "Karta pića", "Muzika uživo i najave", "Dostava", "Mapa i kontakt"],
-      en: ["Full menu with prices", "Drinks list", "Live music and events", "Delivery", "Map and contact"],
-    },
-    link: "https://restoran-zlatibor.vercel.app/",
-    slika: "zlatibor", telefon: true,
-    boja: "#dcc791", tekst: "#1d1707", znak: "#1d1707",
-  },
 ];
 
 export const jos: Rad[] = [
@@ -164,6 +182,23 @@ export const jos: Rad[] = [
     },
     ugradi: "/koncept/tri-jove/index.html",
     slika: "jove", slikaEn: "jove-en", telefon: true, boja: "#0f2a22", tekst: "#ffffff", znak: "#c8202c",
+  },
+  {
+    slug: "zlatibor",
+    naziv: { nas: "Zlatibor", en: "Zlatibor" },
+    vrsta: { nas: "Restoran sa jelovnikom", en: "Restaurant with full menu" },
+    status: "koncept",
+    opis: {
+      nas: "Cijeli jelovnik sa cijenama, čitljiv na telefonu. Bez PDF-a koji se mora zumirati.",
+      en: "The whole menu with prices, readable on a phone. No PDF to pinch and zoom.",
+    },
+    sadrzi: {
+      nas: ["Kompletan jelovnik sa cijenama", "Karta pića", "Muzika uživo i najave", "Dostava", "Mapa i kontakt"],
+      en: ["Full menu with prices", "Drinks list", "Live music and events", "Delivery", "Map and contact"],
+    },
+    link: "https://restoran-zlatibor.vercel.app/",
+    slika: "zlatibor", zgrada: "restoran", telefon: true,
+    boja: "#dcc791", tekst: "#1d1707", znak: "#1d1707",
   },
   {
     slug: "useljivo",
