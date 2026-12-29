@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suvo, krovovi i limarija</title>
+<meta name="claude:search" content="Primjer sajta za krovopokrivača i limara. Kuća u presjeku po kiši: dodirnete mrlju na plafonu i vidite kuda voda vjerovatno ulazi, šta da uradite i okvirnu cijenu. Slojevi krova, računanje kvadrature, cjenovnik i upit na Viber. Na srpskom i engleskom. Roofing company site demo.">
+<meta name="description" content="Kaplje sa plafona? Dodirnite gdje vidite mrlju i saznajte kuda voda vjerovatno ulazi.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a57c2'/%3E%3Cpath d='M4 19 16 8l12 11' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fontovi/ssx-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="preskoci" href="#izbor" data-t="preskoci"></a>
+
+<section class="hero" id="vrh">
+  <div class="scena" id="scena">
+    <picture><source media="(min-width:900px) and (min-aspect-ratio:27/20)" srcset="slike/kisa.webp"><img id="kuca" src="slike/kisa-telefon.webp" alt="" fetchpriority="high"></picture>
+    <canvas id="kisa" aria-hidden="true"></canvas>
+    <svg id="voda" aria-hidden="true"></svg>
+    <div id="tacke"></div>
+  </div>
+  <header>
+    <a class="ime" href="#vrh"><b>Suvo</b><span data-t="podIme"></span></a>
+    <nav><a href="#slojevi" data-t="navSlojevi"></a><a href="#racun" data-t="navRacun"></a><a href="#cijene" data-t="navCijene"></a></nav>
+    <div id="jezici" role="group" aria-label="Jezik / Language"></div>
+  </header>
+  <h1 id="naslov"></h1>
+  <div class="izbor" id="izbor"></div>
+</section>
+<p class="primjer" id="primjer"></p>
+
+<main>
+<section class="slojevi" id="slojevi">
+  <div class="uvod"><h2 data-t="slojeviH"></h2><p data-t="slojeviP"></p></div>
+  <div class="presjek"><div class="presjek-slika"><img src="slike/slojevi.webp" alt="" loading="lazy" width="1800" height="1300"><div id="pinovi" aria-hidden="true"></div></div><ol id="lista"></ol></div>
+</section>
+
+<section class="racun" id="racun">
+  <div class="racun-lijevo"><h2 data-t="racunH"></h2><p data-t="racunP"></p><form id="mjere"></form></div>
+  <div class="racun-desno"><svg id="crtez" viewBox="0 0 640 400" role="img"></svg><div id="ishod" role="status"></div><div class="slanje" id="racun-slanje"></div></div>
+</section>
+
+<section class="kako"><h2 data-t="kakoH"></h2><ol id="koraci"></ol></section>
+
+<section class="cijene" id="cijene"><h2 data-t="cijeneH"></h2><dl id="cjenovnik"></dl><p class="sitno" data-t="cijeneP"></p></section>
+</main>
+
+<footer id="kontakt">
+  <img src="slike/sunce.webp" alt="" loading="lazy">
+  <div class="kontakt"><h2 data-t="krajH"></h2><p data-t="krajP"></p><a class="broj" id="broj"></a><div class="slanje" id="kraj-slanje"></div></div>
+  <p class="potpis" id="potpis"></p>
+</footer>
+<div class="traka" id="traka"><a id="traka-tel"></a><button class="glavno" id="traka-viber"></button></div>
+<p class="javi" id="javi" role="status"></p>
+
+<script src="podaci.js"></script>
+<script src="mjesta.js"></script>
+<script src="sajt.js"></script>
+</body>
+</html>

@@ -6,6 +6,7 @@ Sve kuće, maketa, film "kako radim", vrata u kontaktu i slike u malim sajtovima
 | --- | --- |
 | `svijet.py`, `maketa.py` | Alati: materijali, svjetla, kamera, dijelovi kuće, ljudi |
 | `kuce.py` | Kuće u ulici i pet kuća za "Probajte svoj" |
+| `suvo.py` | Kuća u presjeku za koncept Suvo, po kiši i po suncu, i mjesta mrlja (`mjesta.js`) |
 | `cijene.py` | Maketa koja raste i dodaci uz nju |
 | `kako.py` | Film kroz četiri koraka |
 | `kontakt.py`, `hero.py`, `mini.py` | Vrata na dnu, čovjek na početku, slike u malim sajtovima |

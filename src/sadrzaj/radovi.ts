@@ -135,6 +135,22 @@ export const jos: Rad[] = [
     slika: "rokovnik", boja: "#b0194e", tekst: "#ffffff", znak: "#ffffff",
   },
   {
+    slug: "suvo",
+    naziv: { nas: "Suvo", en: "Suvo" },
+    vrsta: { nas: "Krovovi i limarija", en: "Roofs and flashing" },
+    status: "koncept",
+    opis: {
+      nas: "Izmišljena firma za krovove. Dodirnete mrlju u kući i vidite kuda voda vjerovatno ulazi, šta da uradite i koliko popravka okvirno košta.",
+      en: "A made-up roofing company. You tap a stain in the house and see where the water probably gets in, what to do and roughly what the repair costs.",
+    },
+    sadrzi: {
+      nas: ["Kuća u presjeku, po kiši", "Pet mrlja i pet uzroka", "Kvadratura krova po mjerama kuće", "Cjenovnik", "Upit na Viber sa gotovom porukom", "Dva jezika"],
+      en: ["A house cut open, in the rain", "Five stains, five causes", "Roof area from your measurements", "Price list", "Viber enquiry with the message written", "Two languages"],
+    },
+    ugradi: "/koncept/suvo/index.html",
+    slika: "suvo", slikaEn: "suvo-en", telefon: true, boja: "#1a57c2", tekst: "#ffffff", znak: "#8fdcff",
+  },
+  {
     slug: "kazamat",
     naziv: { nas: "Kazamat", en: "Kazamat" },
     vrsta: { nas: "Restoran u tvrđavi", en: "Restaurant in a fortress" },
@@ -182,21 +198,6 @@ export const jos: Rad[] = [
     },
     slika: "stanica", telefon: true,
     boja: "#dbe64c", tekst: "#14302b", znak: "#14302b",
-  },
-  {
-    slug: "useljivo",
-    naziv: { nas: "Useljivo", en: "Useljivo" },
-    vrsta: { nas: "Portal za nekretnine", en: "Property portal" },
-    status: "moje",
-    opis: {
-      nas: "Pretraga nekretnina svojim riječima. Napišete šta tražite, a sistem prati ponudu i javi kad se nešto poklopi. U razvoju.",
-      en: "Property search in your own words. You write what you need, the system watches the listings and tells you when something fits. In development.",
-    },
-    sadrzi: {
-      nas: ["Pretraga opisom i filterima", "Podudaranje sa objašnjenjem", "Cijena po kvadratu", "Nalozi za agencije"],
-      en: ["Search by description or filters", "Matches with reasons", "Price per square metre", "Agency accounts"],
-    },
-    slika: "useljivo", telefon: true, boja: "#134a2e", tekst: "#ffffff", znak: "#ffffff",
   },
   {
     slug: "zlatibor",

@@ -9,7 +9,7 @@ async def main():
         g0=await b.new_page(); await g0.goto('http://localhost:3111/privatnost'); znak=await g0.evaluate("document.querySelector('.papir header svg').outerHTML"); await g0.close()
         c=await b.new_context(viewport={'width':1200,'height':630},device_scale_factor=1); g=await c.new_page()
         for h1,f in(('Sajt je ulaz<br>u vašu firmu.','og'),('Your website<br>is your front door.','og-en')):
-            k=''.join(f'<div class=k style="left:{-60+i*236}px"><img src="file://{A}public/ulica/{n}-on.webp"><span><img src="file://{A}public/radovi/{n}-k.webp"></span></div>' for i,n in enumerate(('jove','rokovnik','jelkici','hrast','useljivo')))
+            k=''.join(f'<div class=k style="left:{-60+i*236}px"><img src="file://{A}public/ulica/{n}-on.webp"><span><img src="file://{A}public/radovi/{n}-k.webp"></span></div>' for i,n in enumerate(('jove','rokovnik','kazamat','suvo','stanica')))
             html=f"""<meta charset=utf-8><style>@font-face{{font-family:M;src:url(file://{A}node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2);font-weight:200 900;font-stretch:75% 125%}}@font-face{{font-family:M;src:url(file://{A}node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-ext-wdth-normal.woff2);font-weight:200 900;font-stretch:75% 125%;unicode-range:U+0100-02BA}}
             *{{margin:0;box-sizing:border-box}}body{{width:1200px;height:630px;overflow:hidden;position:relative;color:#fff;font-family:M;background:linear-gradient(#0c131b,#1a222b 55%,#161d25 80%,#262e37 92%,#1d252e)}}
             h1{{position:absolute;left:56px;top:46px;font-weight:660;font-stretch:112%;font-size:76px;line-height:.96;letter-spacing:-.04em}}
